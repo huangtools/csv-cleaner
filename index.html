@@ -1,0 +1,6 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><title>CSV 清理工具 | HuangTools</title>
+<h1>CSV 清理工具（免費）</h1><p>貼上 CSV，去除重複列、空白列、欄位前後空格。100% 本地運算，不上傳。AI 輔助開發。</p>
+<textarea id="i" rows="12" cols="80" placeholder="name,price&#10;蘋果 , 100"></textarea><br>
+<button onclick="run()">清理</button> <button onclick="dl()">下載結果</button>
+<pre id="o"></pre><p>付費版（批次多檔＋欄位對應）即將推出。</p>
+<script>let out='';function run(){let rows=document.getElementById('i').value.split(/\r?\n/).map(r=>r.split(',').map(c=>c.trim()).join(',')).filter(r=>r.replace(/,/g,''));let seen=new Set(),res=[];for(let r of rows){if(!seen.has(r)){seen.add(r);res.push(r)}}out=res.join('\n');document.getElementById('o').textContent=out+`\n\n${rows.length} 列 → ${res.length} 列（去除 ${rows.length-res.length} 列）`}function dl(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([out],{type:'text/csv'}));a.download='cleaned.csv';a.click()}</script></html>
